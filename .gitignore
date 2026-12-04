@@ -1,3 +1,10 @@
 .DS_Store
 Thumbs.db
 raw_urban_home/
+
+# Internal marketing docs & Word temporary lock files (keep private, never deploy to public web)
+*.docx
+~$*
+GOOGLE-MARKETING-PLAYBOOK.md
+Google-Marketing-Playbook-*.pdf
+Master-Dokumen-*.pdf
