@@ -206,11 +206,26 @@
         .btn-cinema-pulse {
             animation: cinemaPulse 2.4s infinite;
         }
+
+        /* Respect mobile battery-saver / reduced motion settings */
+        @media (prefers-reduced-motion: reduce) {
+            .animate-kenburns,
+            .btn-cinema-pulse,
+            .animate-ping,
+            .animate-pulse {
+                animation: none !important;
+            }
+            .reveal-on-scroll {
+                opacity: 1 !important;
+                transform: none !important;
+                transition: none !important;
+            }
+        }
     </style>
 </head>
 
 <body
-    class="font-sans antialiased text-slate-800 bg-slate-50 selection:bg-brand-500 selection:text-white pb-20 md:pb-0">
+    class="font-sans antialiased text-slate-800 bg-slate-50 selection:bg-brand-500 selection:text-white pb-20 md:pb-0 overflow-x-hidden">
 
     <!-- Top Announcement Bar with Live Countdown Timer -->
     <div
@@ -416,7 +431,7 @@
                         
                         <!-- Ken Burns Cinematic Image Container -->
                         <div class="overflow-hidden aspect-[4/5] sm:aspect-[3/4] relative">
-                            <img src="assets/images/facade-family-cars.jpg"
+                            <img fetchpriority="high" decoding="async" src="assets/images/facade-family-cars.jpg"
                                 alt="Rumah Realita 2 Lantai Sawangan Urban Homes dengan Keluarga dan Mobil Terparkir"
                                 class="w-full h-full object-cover animate-kenburns">
                             <!-- Subtle Ambient Vignette Overlay -->
@@ -497,7 +512,7 @@
                         <!-- Slider Container -->
                         <div class="ba-slider aspect-[4/3] shadow-inner border border-slate-200" id="sliderDining">
                             <!-- After Image (Full width background) -->
-                            <img src="assets/images/interior-staged-dining.jpg"
+                            <img loading="lazy" decoding="async" src="assets/images/interior-staged-dining.jpg"
                                 alt="Inspirasi Meja Makan Void Lampu Gantung Mewah">
                             <div
                                 class="absolute bottom-3 right-3 bg-slate-900/80 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg backdrop-blur-sm pointer-events-none z-10">
@@ -506,7 +521,7 @@
 
                             <!-- Before Image (Clipped inside resize div) -->
                             <div class="resize">
-                                <img src="assets/images/interior-empty-dining.jpg"
+                                <img loading="lazy" decoding="async" src="assets/images/interior-empty-dining.jpg"
                                     alt="Kondisi Fisik Ruangan Mezanin Asli">
                                 <div
                                     class="absolute bottom-3 left-3 bg-brand-900/80 text-amber-300 text-[11px] font-bold px-2.5 py-1 rounded-lg backdrop-blur-sm pointer-events-none">
@@ -544,7 +559,7 @@
                         <!-- Slider Container -->
                         <div class="ba-slider aspect-[4/3] shadow-inner border border-slate-200" id="sliderBackyard">
                             <!-- After Image -->
-                            <img src="assets/images/backyard-staged-garden.jpg"
+                            <img loading="lazy" decoding="async" src="assets/images/backyard-staged-garden.jpg"
                                 alt="Inspirasi Zen Garden Taman Kering Modern">
                             <div
                                 class="absolute bottom-3 right-3 bg-slate-900/80 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg backdrop-blur-sm pointer-events-none z-10">
@@ -553,7 +568,7 @@
 
                             <!-- Before Image -->
                             <div class="resize">
-                                <img src="assets/images/backyard-real.jpg" alt="Kondisi Sisa Tanah Belakang Asli">
+                                <img loading="lazy" decoding="async" src="assets/images/backyard-real.jpg" alt="Kondisi Sisa Tanah Belakang Asli">
                                 <div
                                     class="absolute bottom-3 left-3 bg-brand-900/80 text-amber-300 text-[11px] font-bold px-2.5 py-1 rounded-lg backdrop-blur-sm pointer-events-none">
                                     Lahan Belakang Riil 📐
@@ -984,7 +999,7 @@
                 <div class="md:col-span-6 bg-slate-800 rounded-3xl overflow-hidden border border-white/10 group cursor-pointer"
                     onclick="openLightbox('assets/images/interior-staged-bedroom.jpg', 'Master Bedroom Nuansa Japandi dengan Akses Balkon Luar')">
                     <div class="relative overflow-hidden aspect-[16/10]">
-                        <img src="assets/images/interior-staged-bedroom.jpg"
+                        <img loading="lazy" decoding="async" src="assets/images/interior-staged-bedroom.jpg"
                             alt="Master Bedroom dengan Balkon Sawangan Urban Homes"
                             class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                         <div
@@ -1005,7 +1020,7 @@
                 <div class="md:col-span-6 bg-slate-800 rounded-3xl overflow-hidden border border-white/10 group cursor-pointer"
                     onclick="openLightbox('assets/images/bathroom-real.jpg', 'Kamar Mandi Riil: Dinding Granit Abu Slate, Exhaust & Shower')">
                     <div class="relative overflow-hidden aspect-[16/10]">
-                        <img src="assets/images/bathroom-real.jpg"
+                        <img loading="lazy" decoding="async" src="assets/images/bathroom-real.jpg"
                             alt="Kamar Mandi Finishing Granit Abu-abu Sawangan Urban Homes"
                             class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                         <div
@@ -1027,7 +1042,7 @@
                     onclick="openLightbox('assets/images/render-cluster-row.jpg', 'Visual Render Deret 3 Unit Rumah 2 Lantai Modern Sawangan Urban Homes dengan Carport & Balcony')">
                     <div class="grid md:grid-cols-12 items-center">
                         <div class="md:col-span-7 overflow-hidden aspect-[16/9]">
-                            <img src="assets/images/render-cluster-row.jpg"
+                            <img loading="lazy" decoding="async" src="assets/images/render-cluster-row.jpg"
                                 alt="Desain Deret Unit Rumah 2 Lantai Sawangan Urban Homes"
                                 class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                         </div>
@@ -1056,7 +1071,7 @@
                     <div class="grid md:grid-cols-12 items-center">
                         <div class="md:col-span-6 overflow-hidden aspect-video cursor-pointer"
                             onclick="openLightbox('assets/images/poster-kids.jpg', 'Suasana Cluster Ramah Anak: Bermain Bola & Sepeda dengan Aman')">
-                            <img src="assets/images/poster-kids.jpg"
+                            <img loading="lazy" decoding="async" src="assets/images/poster-kids.jpg"
                                 alt="Anak-anak bermain aman di cluster Sawangan Urban Homes"
                                 class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                         </div>
@@ -1330,6 +1345,10 @@
                         <span>Unduh Pricelist Lengkap (PDF)</span>
                     </a>
                 </div>
+                <div class="sm:hidden px-4 py-2 bg-amber-50 border-b border-amber-200/70 text-[11px] font-bold text-amber-800 flex items-center justify-center gap-1.5">
+                    <i data-lucide="move-horizontal" class="w-3.5 h-3.5 text-amber-600 shrink-0"></i>
+                    <span>Geser tabel ke samping untuk lihat cicilan 15–25 tahun</span>
+                </div>
                 <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse text-xs sm:text-sm">
                         <thead>
@@ -1409,13 +1428,13 @@
                 </p>
 
                 <!-- Unit Switcher for Cost Breakdown -->
-                <div class="inline-flex p-1.5 bg-slate-100 rounded-2xl border border-slate-200 mt-6 shadow-inner">
+                <div class="grid grid-cols-1 sm:inline-flex p-1.5 bg-slate-100 rounded-2xl border border-slate-200 mt-6 shadow-inner gap-1.5 sm:gap-0 max-w-md sm:max-w-none mx-auto">
                     <button type="button" id="btnBiayaRumah" onclick="switchBiayaType('rumah')" 
-                            class="px-5 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm transition-all duration-200 bg-brand-900 text-white shadow-md">
+                            class="px-4 sm:px-5 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm transition-all duration-200 bg-brand-900 text-white shadow-md">
                         🏡 Rumah 1 &amp; 2 Lantai (Mulai 455 Jt)
                     </button>
                     <button type="button" id="btnBiayaKavling" onclick="switchBiayaType('kavling')" 
-                            class="px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm text-slate-600 hover:text-slate-900 transition-all duration-200">
+                            class="px-4 sm:px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm text-slate-600 hover:text-slate-900 transition-all duration-200">
                         📐 Kavling Siap Bangun SHM (280 Jt)
                     </button>
                 </div>
@@ -1423,6 +1442,10 @@
 
             <!-- Comparison Table Container -->
             <div class="bg-slate-50 rounded-3xl border border-slate-200 shadow-xl overflow-hidden">
+                <div class="sm:hidden px-4 py-2 bg-amber-50 border-b border-amber-200/70 text-[11px] font-bold text-amber-800 flex items-center justify-center gap-1.5">
+                    <i data-lucide="move-horizontal" class="w-3.5 h-3.5 text-amber-600 shrink-0"></i>
+                    <span>Geser tabel ke samping untuk lihat potensi hemat</span>
+                </div>
                 <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse">
                         <thead>
@@ -1491,14 +1514,14 @@
                 </p>
 
                 <!-- Floor Plan Switcher Tabs -->
-                <div class="inline-flex p-1.5 bg-slate-100 rounded-2xl border border-slate-200 mt-6 shadow-inner">
+                <div class="grid grid-cols-1 sm:inline-flex p-1.5 bg-slate-100 rounded-2xl border border-slate-200 mt-6 shadow-inner gap-1.5 sm:gap-0 max-w-md sm:max-w-none mx-auto">
                     <button type="button" id="tabFloor1" onclick="switchFloor(1)"
-                        class="px-5 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm transition-all duration-200 bg-brand-900 text-white shadow-md">
-                        Lantai 1: Living, Void & Taman
+                        class="px-4 sm:px-5 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm transition-all duration-200 bg-brand-900 text-white shadow-md">
+                        Lantai 1: Living, Void &amp; Taman
                     </button>
                     <button type="button" id="tabFloor2" onclick="switchFloor(2)"
-                        class="px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm text-slate-600 hover:text-slate-900 transition-all duration-200">
-                        Lantai 2: Master Bed & Balkon
+                        class="px-4 sm:px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm text-slate-600 hover:text-slate-900 transition-all duration-200">
+                        Lantai 2: Master Bed &amp; Balkon
                     </button>
                 </div>
             </div>
@@ -1897,14 +1920,14 @@
                 </p>
 
                 <!-- Dual Mode Toggle Button -->
-                <div class="inline-flex p-1.5 bg-slate-100 rounded-2xl border border-slate-200 mt-6 shadow-inner">
+                <div class="grid grid-cols-1 sm:inline-flex p-1.5 bg-slate-100 rounded-2xl border border-slate-200 mt-6 shadow-inner gap-1.5 sm:gap-0 max-w-md sm:max-w-none mx-auto">
                     <button type="button" id="tabKprSyariah" onclick="setKprScheme('syariah')"
-                        class="px-5 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm transition-all duration-200 bg-emerald-700 text-white shadow-md flex items-center gap-2">
+                        class="px-4 sm:px-5 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm transition-all duration-200 bg-emerald-700 text-white shadow-md flex items-center justify-center gap-2">
                         <span>🕌</span>
                         <span>KPR Syariah (Flat Anti-Riba)</span>
                     </button>
                     <button type="button" id="tabKprKonven" onclick="setKprScheme('konven')"
-                        class="px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm text-slate-600 hover:text-slate-900 transition-all duration-200 flex items-center gap-2">
+                        class="px-4 sm:px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm text-slate-600 hover:text-slate-900 transition-all duration-200 flex items-center justify-center gap-2">
                         <span>🏦</span>
                         <span>KPR Konvensional (Promo Fix)</span>
                     </button>
@@ -2625,7 +2648,7 @@
                     <div class="grid grid-cols-2 gap-3 max-w-md mx-auto lg:mx-0">
                         <div onclick="openLightbox('assets/images/brosur-promo-terbaru.jpg', 'E-Brosur Promo Akhir Tahun: Booking All-In 15 Jt + Free Smart Door Lock')"
                             class="relative rounded-2xl overflow-hidden shadow-2xl border-2 border-amber-400/40 group cursor-pointer bg-slate-950">
-                            <img src="assets/images/brosur-promo-terbaru.jpg" alt="E-Brosur Promo Booking 15 Jt All In Sawangan Urban Homes" class="w-full h-44 object-cover object-top group-hover:scale-105 transition duration-500">
+                            <img loading="lazy" decoding="async" src="assets/images/brosur-promo-terbaru.jpg" alt="E-Brosur Promo Booking 15 Jt All In Sawangan Urban Homes" class="w-full h-44 object-cover object-top group-hover:scale-105 transition duration-500">
                             <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent flex items-end p-2.5">
                                 <span class="text-[10px] font-bold text-amber-300 flex items-center gap-1">
                                     <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i> Brosur Promo 15 Jt
@@ -2634,7 +2657,7 @@
                         </div>
                         <div onclick="openLightbox('assets/images/brosur-denah-lokasi-terbaru.jpg', 'E-Brosur Denah Rumah Tipe 40 & Tipe 65 + Akses Lokasi Sawangan Urban Homes')"
                             class="relative rounded-2xl overflow-hidden shadow-2xl border-2 border-white/20 group cursor-pointer bg-slate-950">
-                            <img src="assets/images/brosur-denah-lokasi-terbaru.jpg" alt="E-Brosur Denah Tipe 40 dan Tipe 65 Sawangan Urban Homes" class="w-full h-44 object-cover object-top group-hover:scale-105 transition duration-500">
+                            <img loading="lazy" decoding="async" src="assets/images/brosur-denah-lokasi-terbaru.jpg" alt="E-Brosur Denah Tipe 40 dan Tipe 65 Sawangan Urban Homes" class="w-full h-44 object-cover object-top group-hover:scale-105 transition duration-500">
                             <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent flex items-end p-2.5">
                                 <span class="text-[10px] font-bold text-emerald-300 flex items-center gap-1">
                                     <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i> Denah Tipe 40 &amp; 65
@@ -2772,8 +2795,8 @@
         </div>
     </footer>
 
-    <!-- FLOATING WHATSAPP BUTTON (Smart Round-Robin & UTM Enabled) -->
-    <div id="floatingWaContainer" class="fixed bottom-20 right-4 sm:bottom-8 sm:right-8 z-50 flex items-center gap-3">
+    <!-- FLOATING WHATSAPP BUTTON (Desktop Only — Mobile uses Sticky Bottom Bar) -->
+    <div id="floatingWaContainer" class="hidden sm:flex fixed bottom-8 right-8 z-50 items-center gap-3">
         <!-- Floating Speech Bubble / Tooltip (Desktop) -->
         <button onclick="routeWhatsApp('Halo Admin Sawangan Urban Homes, saya mau tanya pricelist dan jadwal survey lokasi.')"
             class="group hidden sm:flex items-center gap-2 bg-white text-slate-800 text-xs font-bold py-2.5 px-4 rounded-2xl shadow-xl border border-slate-200/90 hover:border-wa-500 transition duration-300 transform hover:-translate-x-1 cursor-pointer">
@@ -2798,7 +2821,6 @@
             <!-- Online status green dot badge -->
             <span class="absolute top-0 right-0 w-4 h-4 bg-emerald-400 border-2 border-white rounded-full"></span>
         </button>
-        </a>
     </div>
 
     <!-- STICKY BOTTOM BAR (Mobile CRO Machine) -->
@@ -2820,8 +2842,8 @@
 
     <!-- MODAL: LEAD QUALIFICATION / SURVEY BOOKING -->
     <div id="surveyModal"
-        class="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4 opacity-0 invisible pointer-events-none transition-all duration-300">
-        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative border border-slate-100 transform transition-transform duration-300 scale-95"
+        class="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 opacity-0 invisible pointer-events-none transition-all duration-300">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-5 sm:p-8 shadow-2xl relative border border-slate-100 transform transition-transform duration-300 scale-95 max-h-[90vh] overflow-y-auto"
             id="surveyModalCard">
             <!-- Close Button -->
             <button onclick="closeSurveyModal()"
@@ -2964,7 +2986,7 @@
 
             <!-- Cinema Screen / Player Widescreen Container -->
             <div class="relative aspect-[16/10] sm:aspect-video bg-black overflow-hidden group shrink-0">
-                <img id="cinemaFrameImg" src="assets/images/facade-family-cars.jpg" alt="Cinematic Walkthrough Scene"
+                <img loading="lazy" decoding="async" id="cinemaFrameImg" src="assets/images/facade-family-cars.jpg" alt="Cinematic Walkthrough Scene"
                     class="w-full h-full object-cover animate-kenburns transition-opacity duration-500">
                 
                 <!-- Cinema Letterbox Vignette Overlay -->
@@ -2994,19 +3016,19 @@
                 <!-- Scene Nav Thumbnails -->
                 <div class="grid grid-cols-4 gap-2 w-full sm:w-auto">
                     <button type="button" onclick="setCinemaScene(0)" class="cinema-thumb-btn border-2 border-amber-400 rounded-xl overflow-hidden aspect-video relative group/th shrink-0 transition">
-                        <img src="assets/images/facade-family-cars.jpg" class="w-full h-full object-cover">
+                        <img loading="lazy" decoding="async" src="assets/images/facade-family-cars.jpg" class="w-full h-full object-cover">
                         <div class="absolute inset-0 bg-black/30 group-hover/th:bg-transparent"></div>
                     </button>
                     <button type="button" onclick="setCinemaScene(1)" class="cinema-thumb-btn border-2 border-white/20 hover:border-white/50 rounded-xl overflow-hidden aspect-video relative group/th shrink-0 transition">
-                        <img src="assets/images/interior-staged-dining.jpg" class="w-full h-full object-cover">
+                        <img loading="lazy" decoding="async" src="assets/images/interior-staged-dining.jpg" class="w-full h-full object-cover">
                         <div class="absolute inset-0 bg-black/30 group-hover/th:bg-transparent"></div>
                     </button>
                     <button type="button" onclick="setCinemaScene(2)" class="cinema-thumb-btn border-2 border-white/20 hover:border-white/50 rounded-xl overflow-hidden aspect-video relative group/th shrink-0 transition">
-                        <img src="assets/images/backyard-staged-garden.jpg" class="w-full h-full object-cover">
+                        <img loading="lazy" decoding="async" src="assets/images/backyard-staged-garden.jpg" class="w-full h-full object-cover">
                         <div class="absolute inset-0 bg-black/30 group-hover/th:bg-transparent"></div>
                     </button>
                     <button type="button" onclick="setCinemaScene(3)" class="cinema-thumb-btn border-2 border-white/20 hover:border-white/50 rounded-xl overflow-hidden aspect-video relative group/th shrink-0 transition">
-                        <img src="assets/images/interior-staged-bedroom.jpg" class="w-full h-full object-cover">
+                        <img loading="lazy" decoding="async" src="assets/images/interior-staged-bedroom.jpg" class="w-full h-full object-cover">
                         <div class="absolute inset-0 bg-black/30 group-hover/th:bg-transparent"></div>
                     </button>
                 </div>
@@ -3032,7 +3054,7 @@
             <button onclick="closeLightbox()" class="absolute -top-12 right-0 text-white hover:text-amber-400 p-2">
                 <i data-lucide="x" class="w-7 h-7"></i>
             </button>
-            <img id="lightboxImg" src="" alt="Detail Foto Sawangan Urban Homes"
+            <img loading="lazy" decoding="async" id="lightboxImg" src="" alt="Detail Foto Sawangan Urban Homes"
                 class="max-h-[80vh] w-auto mx-auto rounded-2xl shadow-2xl object-contain border border-white/20">
             <p id="lightboxCaption" class="text-sm font-semibold text-slate-200 mt-4 px-4"></p>
         </div>
@@ -3040,8 +3062,8 @@
 
     <!-- MODAL: EXIT INTENT POPUP (Item 1: Penyelamat Pengunjung yang Mau Bounce) -->
     <div id="exitIntentModal"
-        class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 opacity-0 invisible pointer-events-none transition-all duration-300">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative border-2 border-brand-500/50 text-center transform transition-transform duration-300 scale-95"
+        class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 opacity-0 invisible pointer-events-none transition-all duration-300">
+        <div class="bg-white rounded-3xl max-w-md w-full p-5 sm:p-8 shadow-2xl relative border-2 border-brand-500/50 text-center transform transition-transform duration-300 scale-95 max-h-[90vh] overflow-y-auto"
             id="exitIntentCard">
             <!-- Close Button -->
             <button onclick="closeExitModal()"
