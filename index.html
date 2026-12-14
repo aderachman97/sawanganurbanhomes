@@ -1515,12 +1515,20 @@
     </footer>
 
     <!-- DESKTOP FLOATING WHATSAPP (Hidden on Mobile — Mobile uses Sticky Bottom Bar) -->
-    <div id="floatingWaContainer" class="hidden sm:flex fixed bottom-7 right-7 z-40 items-center gap-3">
-        <button type="button" onclick="routeWhatsApp('Halo Admin Sawangan Urban Homes, saya mau tanya pricelist dan jadwal survey lokasi.')"
-            class="inline-flex items-center gap-2.5 bg-pine-900 hover:bg-pine-800 text-white text-xs font-semibold tracking-wide py-3.5 px-5 border border-brass-400/50 shadow-xl transition cursor-pointer rounded-sm">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            <i data-lucide="message-circle" class="w-4 h-4 text-brass-300"></i>
-            <span>Chat Marketing WA</span>
+    <div id="floatingWaContainer" class="hidden sm:flex fixed bottom-7 right-7 z-40 items-center">
+        <button type="button" onclick="routeWhatsApp('Halo Admin Sawangan Urban Homes, saya mau tanya pricelist dan jadwal survey lokasi.', '6285779216959')"
+            aria-label="Chat WhatsApp Sawangan Urban Homes"
+            class="group inline-flex items-center gap-3 bg-pine-900/95 hover:bg-pine-950 backdrop-blur-md text-white py-2.5 pl-3 pr-5 border border-brass-400/60 hover:border-brass-300 shadow-2xl transition-all duration-300 cursor-pointer rounded-full">
+            <span class="relative w-9 h-9 rounded-full bg-gradient-to-br from-emerald-500 to-wa-700 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+                <svg class="w-4.5 h-4.5 w-[18px] h-[18px] fill-white" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.02c-.24.68-1.42 1.3-1.95 1.38-.5.07-1.13.1-1.82-.11-.42-.14-.96-.31-1.65-.61-2.9-1.26-4.79-4.18-4.94-4.37-.14-.19-1.18-1.57-1.18-2.99 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.14.07.15.12.32.02.51-.1.19-.14.31-.29.48-.14.17-.31.38-.44.51-.14.14-.29.3-.13.59.17.29.75 1.24 1.61 2 1.11.99 2.04 1.3 2.33 1.44.29.15.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.7-.17 1.38z"/>
+                </svg>
+                <span class="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-pine-900 animate-pulse"></span>
+            </span>
+            <span class="text-left leading-tight">
+                <span class="block text-[10px] uppercase tracking-[0.16em] text-brass-300 font-semibold">Konsultasi WA</span>
+                <span class="block text-xs font-bold text-white tracking-wide">0857-7921-6959</span>
+            </span>
         </button>
     </div>
 
