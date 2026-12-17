@@ -1723,19 +1723,27 @@
             if (menu) menu.classList.toggle('hidden');
         }
 
-        // 2. Sanitized UTM Tracking & 50/50 Sales Round-Robin
-        function sanitizeUtm(val) {
-            return (val || '').replace(/[^a-zA-Z0-9_\-.\s]/g, '').trim().slice(0, 50);
+        // 2. Sanitized UTM & GCLID (Google Ads Offline Conversion) Tracking
+        function sanitizeUtm(val, maxLen = 50) {
+            return (val || '').replace(/[^a-zA-Z0-9_\-.\s]/g, '').trim().slice(0, maxLen);
         }
         const urlParams = new URLSearchParams(window.location.search);
         const utmSource = sanitizeUtm(urlParams.get('utm_source') || sessionStorage.getItem('suh_utm_source'));
         const utmCampaign = sanitizeUtm(urlParams.get('utm_campaign') || sessionStorage.getItem('suh_utm_campaign'));
+        const gclid = sanitizeUtm(urlParams.get('gclid') || sessionStorage.getItem('suh_gclid'), 120);
         if (utmSource) sessionStorage.setItem('suh_utm_source', utmSource);
         if (utmCampaign) sessionStorage.setItem('suh_utm_campaign', utmCampaign);
+        if (gclid) sessionStorage.setItem('suh_gclid', gclid);
 
         function formatUtmTag() {
-            if (!utmSource && !utmCampaign) return '\n\nRef: sawanganurbanhomes.com';
-            return `\n\nRef Sumber: ${utmSource}${utmCampaign ? ' (' + utmCampaign + ')' : ''}`;
+            const parts = [];
+            if (utmSource || utmCampaign) {
+                parts.push(`Ref Sumber: ${utmSource || 'google_ads'}${utmCampaign ? ' (' + utmCampaign + ')' : ''}`);
+            } else {
+                parts.push('Ref: sawanganurbanhomes.com');
+            }
+            if (gclid) parts.push(`GCLID: ${gclid}`);
+            return '\n\n' + parts.join('\n');
         }
 
         const salesHotlines = [
