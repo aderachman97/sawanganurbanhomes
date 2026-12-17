@@ -106,22 +106,16 @@
     }
     </script>
 
-    <!-- Google Tag (GA4 & Google Ads Conversion) — Isi ID pada SUH_GA4_ID / SUH_ADS_ID saat aktif -->
+    <!-- Google Tag (GA4 & Google Ads — Unified Tag GTM-PHRS5M95) -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PHRS5M95"></script>
     <script>
-        window.SUH_GA4_ID = '';
-        window.SUH_ADS_ID = '';
         window.dataLayer = window.dataLayer || [];
         function gtag() { dataLayer.push(arguments); }
-        if (window.SUH_GA4_ID || window.SUH_ADS_ID) {
-            const primaryTagId = window.SUH_GA4_ID || window.SUH_ADS_ID;
-            const gtScript = document.createElement('script');
-            gtScript.async = true;
-            gtScript.src = 'https://www.googletagmanager.com/gtag/js?id=' + primaryTagId;
-            document.head.appendChild(gtScript);
-            gtag('js', new Date());
-            if (window.SUH_GA4_ID) gtag('config', window.SUH_GA4_ID);
-            if (window.SUH_ADS_ID) gtag('config', window.SUH_ADS_ID);
-        }
+        gtag('js', new Date());
+        window.SUH_GA4_ID = '';
+        window.SUH_ADS_ID = '';
+        if (window.SUH_GA4_ID) gtag('config', window.SUH_GA4_ID);
+        if (window.SUH_ADS_ID) gtag('config', window.SUH_ADS_ID);
         function trackGoogleEvent(eventName, params = {}) {
             if (typeof gtag === 'function') {
                 gtag('event', eventName, params);
