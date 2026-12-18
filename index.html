@@ -356,7 +356,7 @@
                     class="hidden sm:inline-flex items-center gap-2 border border-pine-900 text-pine-900 hover:bg-pine-900 hover:text-white text-xs font-semibold tracking-wide px-4 py-2.5 rounded-sm transition cursor-pointer">
                     <span>Jadwalkan Survey</span>
                 </button>
-                <button type="button" onclick="routeWhatsApp('Halo Admin Sawangan Urban Homes, saya tertarik tanya info unit (Tipe 40/66 & 65/66), promo All-In 15 Jt, dan jadwal survey lokasi.')"
+                <button type="button" onclick="routeWhatsApp('Halo Sawangan Urban Homes, saya tertarik tanya info unit (Tipe 40/66 & 65/66), pricelist, dan jadwal survey lokasi.')"
                     class="inline-flex items-center gap-2 bg-pine-900 hover:bg-pine-800 text-white text-xs font-semibold tracking-wide px-3.5 sm:px-4 py-2.5 rounded-sm transition cursor-pointer">
                     <i data-lucide="message-circle" class="w-3.5 h-3.5 text-brass-300"></i>
                     <span class="hidden xl:inline">0838 4799 2218</span>
@@ -435,10 +435,10 @@
 
                     <!-- Primary Conversion CTAs -->
                     <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
-                        <button type="button" onclick="routeWhatsApp('Halo Admin Sawangan Urban Homes, saya tertarik Promo Akhir Tahun Booking All-In 15 Jt Langsung Akad (Free Smart Door Lock & Semua Biaya). Boleh info unit yang masih tersedia?')"
+                        <button type="button" onclick="routeWhatsApp('Halo Sawangan Urban Homes, saya tertarik mengetahui info lebih lanjut mengenai unit rumah yang tersedia (Tipe 40 & Tipe 65) serta simulasi KPR-nya.')"
                             class="inline-flex items-center justify-center gap-2.5 bg-wa-600 hover:bg-wa-700 text-white font-semibold px-7 py-4 rounded-sm transition text-sm tracking-wide cursor-pointer">
                             <i data-lucide="message-circle" class="w-4 h-4"></i>
-                            <span>Tanya Promo 15 Jt via WhatsApp</span>
+                            <span>Tanya Customer Service</span>
                         </button>
 
                         <button type="button" onclick="openSurveyModal()"
@@ -883,7 +883,7 @@
                     </div>
                     <div class="flex flex-col sm:flex-row gap-2.5 w-full md:w-auto shrink-0">
                         <button type="button" id="btnSelUnitWa"
-                            onclick="routeWhatsApp('Halo Admin Sawangan Urban Homes, saya ingin cek ketersediaan & promo All-In 15 Jt untuk Unit No. 7 (Tipe 65/66 - Rp 550.000.000). Apakah masih tersedia?')"
+                            onclick="routeWhatsApp('Halo Sawangan Urban Homes, saya ingin cek ketersediaan & simulasi KPR untuk Unit No. 7 (Tipe 65/66 - Rp 550.000.000). Apakah masih tersedia?')"
                             class="inline-flex items-center justify-center gap-2 bg-wa-600 hover:bg-wa-700 text-white text-xs font-semibold tracking-wide px-5 py-3.5 rounded-sm transition cursor-pointer">
                             <i data-lucide="message-circle" class="w-4 h-4"></i>
                             <span id="selUnitWaLabel">Cek Unit No. 7 via WA</span>
@@ -1862,7 +1862,7 @@ https://sawanganurbanhomes.com`;
             if (waLabel) waLabel.textContent = `Cek ${unitName.split(' (')[0]} via WA`;
 
             if (waBtn) {
-                waBtn.onclick = () => routeWhatsApp(`Halo Admin Sawangan Urban Homes, saya ingin cek ketersediaan & promo All-In 15 Jt untuk ${unitName} (${unitType} - ${price}). Apakah masih tersedia?`);
+                waBtn.onclick = () => routeWhatsApp(`Halo Sawangan Urban Homes, saya ingin cek ketersediaan & simulasi KPR untuk ${unitName} (${unitType} - ${price}). Apakah masih tersedia?`);
             }
             if (surveyBtn) {
                 surveyBtn.onclick = () => openSurveyModal(`${unitName} - ${unitType} (${price})`);
@@ -2033,7 +2033,7 @@ https://sawanganurbanhomes.com`;
             }
             document.getElementById('displayCicilan').textContent = formatRupiah(monthly);
             const schemeName = currentScheme === 'syariah' ? 'KPR Syariah (BSI)' : 'KPR Konvensional';
-            const waMsg = `Halo Admin Sawangan Urban Homes, saya simulasi di web: Harga ${formatRupiah(harga)}, DP ${dpPercent}%, tenor ${currentTenor} thn (${schemeName}), estimasi ${formatRupiah(monthly)}/bln. Boleh minta tabel resmi & info promo All-In 15 Jt?`;
+            const waMsg = `Halo Sawangan Urban Homes, saya simulasi di web: Harga ${formatRupiah(harga)}, DP ${dpPercent}%, tenor ${currentTenor} thn (${schemeName}), estimasi ${formatRupiah(monthly)}/bln. Boleh minta tabel angsuran resmi & ketersediaan unitnya?`;
             const btn = document.getElementById('btnKirimKPR');
             if (btn) btn.onclick = (e) => { e.preventDefault(); routeWhatsApp(waMsg); };
         }
@@ -2063,7 +2063,7 @@ https://sawanganurbanhomes.com`;
             }
         }
         function submitKprScreeningWa() {
-            const msg = `Halo Admin Sawangan Urban Homes, saya baru cek peluang KPR di web (Profesi: ${kprState.job}, Income: ${kprState.income}, SLIK: ${kprState.slik}). Boleh dibantu konsultasi skema KPR Bank BSI & promo All-In 15 Jt?`;
+            const msg = `Halo Sawangan Urban Homes, saya baru cek peluang KPR di web (Profesi: ${kprState.job}, Income: ${kprState.income}, SLIK: ${kprState.slik}). Boleh dibantu konsultasi skema KPR Bank BSI & rekomendasi unitnya?`;
             routeWhatsApp(msg);
         }
 
@@ -2128,7 +2128,7 @@ https://sawanganurbanhomes.com`;
             link.click();
             document.body.removeChild(link);
 
-            const msg = `Halo Admin Sawangan Urban Homes, saya ${name} (${wa}). Saya baru saja mengunduh E-Brosur & Pricelist Resmi untuk minat unit: ${unit}. Boleh info ketersediaan unit & promo All-In Booking 15 Jt-nya?`;
+            const msg = `Halo Sawangan Urban Homes, saya ${name} (${wa}). Saya baru saja mengunduh E-Brosur & Pricelist Resmi untuk minat unit: ${unit}. Boleh info ketersediaan unit dan simulasi KPR-nya?`;
             setTimeout(() => routeWhatsApp(msg), 600);
         }
 
@@ -2180,7 +2180,7 @@ https://sawanganurbanhomes.com`;
             const payment = document.querySelector('input[name="paymentScheme"]:checked').value;
             saveLeadData({ type: 'Booking Survey Lokasi', name, product, payment, day: selectedSurveyDay, time: selectedSurveyTime });
             trackGoogleEvent('submit_survey', { event_category: 'Lead', event_label: product });
-            const msg = `Halo Admin Sawangan Urban Homes, saya ${name}.\nSaya ingin jadwalkan survey lokasi:\n- Unit: ${product}\n- Skema: ${payment}\n- Jadwal: ${selectedSurveyDay}, ${selectedSurveyTime}\n\nBoleh minta titik shareloc Jl. H. Jawi & info promo All-In 15 Jt-nya?`;
+            const msg = `Halo Sawangan Urban Homes, saya ${name}.\nSaya ingin jadwalkan survey lokasi:\n- Unit: ${product}\n- Skema: ${payment}\n- Jadwal: ${selectedSurveyDay}, ${selectedSurveyTime}\n\nBoleh minta titik shareloc Jl. H. Jawi untuk jadwal survey tersebut?`;
             closeSurveyModal();
             routeWhatsApp(msg);
         }

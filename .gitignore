@@ -2,8 +2,9 @@
 Thumbs.db
 raw_urban_home/
 
-# Internal marketing docs & Word temporary lock files (keep private, never deploy to public web)
+# Internal marketing docs & Word/PowerPoint temporary lock files (keep private, never deploy to public web)
 *.docx
+*.pptx
 ~$*
 GOOGLE-MARKETING-PLAYBOOK.md
 Google-Marketing-Playbook-*.pdf
