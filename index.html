@@ -2085,7 +2085,9 @@
 
     <!-- APPLICATION SCRIPT -->
     <script>
-    reateIcons();
+        if (window.lucide && typeof lucide.createIcons === 'function') {
+            lucide.createIcons();
+        }
 
         // 1. Mobile Menu
         function toggleMobileMenu() {
