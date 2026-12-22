@@ -2127,15 +2127,30 @@
             return agent;
         }
 
+        function openWhatsAppUrl(url) {
+            const isMobile = /Android|iPhone|iPad|iPod|Mobile|IEMobile|Opera Mini/i.test(navigator.userAgent || '');
+            if (isMobile) {
+                window.location.href = url;
+                return;
+            }
+            const win = window.open(url, '_blank', 'noopener,noreferrer');
+            if (!win) {
+                window.location.href = url;
+            }
+        }
+
         function routeWhatsApp(message, targetPhone = null) {
             const phone = targetPhone || getNextSalesAgent().phone;
             const fullMessage = message + formatUtmTag();
-            trackGoogleEvent('click_whatsapp', {
-                event_category: 'Lead',
-                event_label: phone,
-                utm_source: utmSource || 'direct'
-            });
-            window.open(`https://wa.me/${phone}?text=${encodeURIComponent(fullMessage)}`, '_blank', 'noopener,noreferrer');
+            try {
+                trackGoogleEvent('click_whatsapp', {
+                    event_category: 'Lead',
+                    event_label: phone,
+                    utm_source: utmSource || 'direct'
+                });
+            } catch (_) {}
+            const waUrl = `https://api.whatsapp.com/send?phone=${phone}&text=${encodeURIComponent(fullMessage)}`;
+            openWhatsAppUrl(waUrl);
         }
 
         // Privacy-Safe Session Lead Storage
@@ -2169,8 +2184,10 @@
 
 Cek detail denah, pricelist PDF, dan simulasi KPR-nya di sini:
 https://sawanganurbanhomes.com`;
-            trackGoogleEvent('share_partner', { event_category: 'Engagement' });
-            window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+            try {
+                trackGoogleEvent('share_partner', { event_category: 'Engagement' });
+            } catch (_) {}
+            openWhatsAppUrl(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`);
         }
 
         // 3. Countdown Timer
